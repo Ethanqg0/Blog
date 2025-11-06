@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Page</title>
+  <style>
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  min-height: 100vh;
+  background: #f9f9f9;
+}
+
+/* Sidebar */
+aside {
+  width: 250px;
+  color: #ecf0f1;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+aside h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+aside ul {
+  list-style: none;
+}
+
+aside ul li a {
+  display: block;
+  padding: 10px 0;
+  text-decoration: none;
+  color: #ecf0f1;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+aside ul li a:hover {
+  background-color: #34495e;
+  padding-left: 10px;
+}
+
+/* Main content */
+main {
+  flex: 1;
+  padding: 70px 50px;
+}
+
+header h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+header p {
+  font-size: 1.2rem;
+  color: grey;
+  max-width: 600px;
+}
+
+hr {
+  margin-top: 20px;
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, grey, white);
+  margin-bottom: 40px;
+  border-radius: 2px;
+}
+
+/* Blog grid */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.blog-card {
+  position: relative;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.blog-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.25), rgba(255,255,255,0));
+  transform: skewX(-25deg);
+  transition: all 0.7s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+
+.blog-card:hover::before {
+  left: 125%;
+}
+
+.blog-card h1 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+.blog-card p {
+  font-size: 1rem;
+  color: #7f8c8d;
+  line-height: 1.6;
+}
+
+
+  </style>
+
+  <style>
+/* Link styling */
+a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -2px;
+  background-color: #3498db;
+  transition: width 0.3s ease;
+}
+
+a:hover {
+  color: #2980b9;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* Optional: subtle scale effect */
+a:hover {
+  transform: scale(1.02);
+  display: inline-block;
+}
+</style>
+
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>Blog</h1>
+      <p>Journal entries, music reviews, and everything else in between. Written by <a href="https://ethangutierrez.com">Ethan</a>, created by Blendify. ❤️ </p>
+    </header>
+
+<hr>
+
+<section class="blog-grid">
+<a href="journal1.html" class="blog-card-link">
+  <div class="blog-card">
+    <h1>Journal 1: Adversity</h1>
+    <p style="margin-top: 20px;">We commonly think of adversity as something to shy away from. Yet, it is a critical part of life that we can utilize as opportunities to grow ourselves.</p>
+  </div>
+</a>
+
+<style>
+.blog-card-link {
+  text-decoration: none; /* Remove default link underline */
+  color: inherit; /* Inherit text color */
+  display: block; /* Make the link fill the div */
+}
+
+.blog-card-link:hover .blog-card {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+}
+</style>
+
+  <div class="blog-card">Coming soon...</div>
+  <div class="blog-card">Coming soon...</div>
+  <div class="blog-card">Coming soon...</div>
+  <div class="blog-card">Coming soon...</div>
+  <div class="blog-card">Coming soon...</div>
+</section>
+
+
+  </main>
+</body>
+</html>
+
+
+

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gratitude Journal — 10/26/25</title>
+  <style>
+    :root {
+      --bg:#f7f7fb;
+      --card:#ffffff;
+      --accent:#0f172a;
+      --muted:#6b7280;
+      --shadow:0 8px 24px rgba(15,23,42,0.08);
+      --radius:14px;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body {height:100%;margin:0; background-color: #fbfbff}
+    .wrap {min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;box-sizing:border-box;}
+    .card {
+      width:100%;max-width:780px;background:var(--card);
+      border-radius:var(--radius);box-shadow:var(--shadow);
+      padding:28px;box-sizing:border-box;border:1px solid rgba(15,23,42,0.04);
+    }
+    header {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+    h1 {margin:0;font-size:20px;color:var(--accent);}
+    time {display:block;color:var(--muted);font-size:13px;margin-top:6px;}
+    .content {margin-top:18px;line-height:1.65;color:#0b1220;font-size:16px;}
+    p {margin:0 0 14px 0;}
+    .routine {
+      margin-top:8px;padding:12px;background:linear-gradient(180deg,#fbfbff,#ffffff);
+      border-radius:10px;border:1px solid rgba(11,18,32,0.03);
+    }
+    .routine ul {margin:0;padding-left:1.1rem;}
+    footer {margin-top:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+    button {
+      background:#0b63ff;color:white;border:0;padding:10px 14px;border-radius:10px;
+      font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(11,99,255,0.18);
+    }
+    button:active {transform:translateY(1px);}
+    .small {font-size:13px;color:var(--muted);}
+    @media (max-width:520px){.card{padding:18px}h1{font-size:18px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" id="journal">
+      <header>
+        <div>
+          <h1>Gratitude Journal</h1>
+          <time datetime="2025-10-26">10/26/25</time>
+        </div>
+        <div class="small">Handwritten transcription converted to HTML</div>
+      </header>
+
+      <section class="content">
+        <p>
+          In this world of constant pressure, overstimulation, prosperity that leads to degeneracy,
+          looming deadlines, and a never-ending stream of problems and distractions, humans forget
+          the many blessings that they have, and what’s funny is the best blessings are the ones we
+          take for granted.
+        </p>
+
+        <p>
+          Think: do humans typically contemplate their gratitude on their romantic partner, or the
+          health and functionality of our bodies? Typically the former.
+        </p>
+
+        <p>
+          Perhaps it stems from a sense of entitlement — we assume our bodies should just work for
+          us. However, that can be taken away at any time. That being said, let’s reflect on the
+          beauty of our bodies and reflect and foster gratitude.
+        </p>
+
+        <p>
+          The health of our body and mind are the most fundamental foundation for our lives. In an
+          extreme example, we cannot do anything if paralyzed, or even dead.
+        </p>
+
+        <p>
+          We have amazing health; any sickness can be treated almost immediately. We have mobility,
+          flexibility, strength, endurance, and more.
+        </p>
+
+        <div class="routine" aria-labelledby="routine-title">
+          <strong id="routine-title">As a morning routine:</strong>
+          <ul>
+            <li>Drink water</li>
+            <li>Stretch</li>
+            <li>Deep inhales</li>
+            <li>Twist the joints</li>
+            <li>Do push-ups</li>
+            <li>Go for a jog</li>
+          </ul>
+        </div>
+
+        <hr style="margin:24px 0;border:none;border-top:1px solid rgba(0,0,0,0.08);" />
+
+        <p>
+          It’s ironic because most people see those things as chores, but if you were paralyzed you
+          would do anything to feel the fibers in your muscle rip as you do pushups; to feel the
+          adrenaline rush through your head as you finish the jog. Don’t be confused—these human
+          experiences that feel like adversity are actually some of the best experiences a man can feel.
+        </p>
+
+        <p>
+          It’s symbolic actually. Humans naturally gravitate towards shying away from adversity, yet
+          they acknowledge a utopia would be miserable—admitting that adversity is integral to being human.
+        </p>
+
+        <p>
+          So do not shy away from adversity, whether it be physical, mental, or any form. Appreciate it,
+          for adversity is what makes life beautiful and develops the soul. The same way a sword is
+          sharpened by a whetstone, our mind and soul are sharpened by adversity. And it is the way we
+          respond to said adversity that encapsulates our core values and proves the human that you are.
+        </p>
+
+        <p>
+          When you wake up, find gratitude in the adversity you will encounter. Begin your day with
+          stretching and pushups to build the momentum for your day.
+        </p>
+      </section>
+
+      <footer>
+        <button id="copyBtn">Copy text</button>
+        <button id="downloadBtn">Download HTML</button>
+        <div class="small">You can save this file as <code>gratitude_journal_complete.html</code>.</div>
+      </footer>
+    </article>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        const text = Array.from(document.querySelectorAll('#journal .content p'))
+          .map(p => p.textContent.trim()).join("\n\n");
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(()=> copyBtn.textContent = 'Copy text', 1500);
+      } catch (err) {
+        copyBtn.textContent = 'Copy failed';
+        setTimeout(()=> copyBtn.textContent = 'Copy text', 1500);
+      }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const html = document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'gratitude_journal_complete.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      downloadBtn.textContent = 'Downloaded';
+      setTimeout(()=> downloadBtn.textContent = 'Download HTML', 1500);
+    });
+  </script>
+</body>
+</html>
